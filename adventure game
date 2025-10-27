@@ -1,0 +1,179 @@
+#include <iostream>
+#include <string>
+
+struct Player {
+    std::string name;
+    int health;
+    int gold;
+    std::string inventory[10];
+    int inventoryCount;
+};
+
+// ✅ Function prototypes
+void startGame(Player& player);
+void forestScenario(Player& player);
+void caveScenario(Player& player);
+void shopScenario(Player& player);
+void displayInventory(Player& player);
+
+int main() {
+    Player player;
+    startGame(player);
+
+    bool playing = true;
+    while (playing) {
+        std::cout << "\nWhat would you like to do?" << std::endl;
+        std::cout << "1. Explore Forest" << std::endl;
+        std::cout << "2. Enter Cave" << std::endl;
+        std::cout << "3. Visit Shop" << std::endl;
+        std::cout << "4. Check Inventory" << std::endl;
+        std::cout << "5. Exit Game" << std::endl;
+
+        int choice;
+        std::cin >> choice;
+
+        switch (choice) {
+            case 1:
+                forestScenario(player);
+                break;
+            case 2:
+                caveScenario(player);
+                break;
+            case 3:
+                shopScenario(player);
+                break;
+            case 4:
+                displayInventory(player);
+                break;
+            case 5:
+                playing = false;
+                std::cout << "Thanks for playing, " << player.name << "!" << std::endl;
+                break;
+            default:
+                std::cout << "Invalid choice. Please try again." << std::endl;
+        }
+    }
+
+    return 0;
+}
+
+void startGame(Player& player) {
+    std::cout << "Welcome to the Adventure Game!" << std::endl;
+    std::cout << "Please enter your name: ";
+    std::cin >> player.name;
+    player.health = 100;
+    player.gold = 50;
+    player.inventoryCount = 0;
+    std::cout << "Good luck, " << player.name << "!\n" << std::endl;
+}
+
+void forestScenario(Player& player) {
+    std::cout << "\nYou find yourself in a dense forest." << std::endl;
+    std::cout << "Do you want to:" << std::endl;
+    std::cout << "1. Search for berries" << std::endl;
+    std::cout << "2. Follow a path" << std::endl;
+    std::cout << "3. Return to main menu" << std::endl;
+
+    int choice;
+    std::cin >> choice;
+
+    switch (choice) {
+        case 1:
+            if (player.inventoryCount < 10 && player.gold >= 10) {
+                player.inventory[player.inventoryCount++] = "Berries";
+                player.gold -= 10;
+                std::cout << "You found berries! Added to inventory." << std::endl;
+            } else {
+                std::cout << "Not enough gold or inventory space." << std::endl;
+            }
+            break;
+        case 2:
+            std::cout << "You followed a path and found a hidden cave!" << std::endl;
+            break;
+        case 3:
+            return;
+        default:
+            std::cout << "Invalid choice." << std::endl;
+    }
+}
+
+void caveScenario(Player& player) {
+    std::cout << "\nYou enter a dark cave." << std::endl;
+    std::cout << "Do you want to:" << std::endl;
+    std::cout << "1. Light a torch" << std::endl;
+    std::cout << "2. Search for treasure" << std::endl;
+    std::cout << "3. Return to main menu" << std::endl;
+
+    int choice;
+    std::cin >> choice;
+
+    switch (choice) {
+        case 1:
+            if (player.gold >= 20 && player.inventoryCount < 10) {
+                player.inventory[player.inventoryCount++] = "Torch";
+                player.gold -= 20;
+                std::cout << "You lit a torch! Added to inventory." << std::endl;
+            } else {
+                std::cout << "Not enough gold or inventory space." << std::endl;
+            }
+            break;
+        case 2:
+            std::cout << "You found some treasure! +10 gold" << std::endl;
+            player.gold += 10;
+            break;
+        case 3:
+            return;
+        default:
+            std::cout << "Invalid choice." << std::endl;
+    }
+}
+
+void shopScenario(Player& player) {
+    std::cout << "\nYou enter a shop." << std::endl;
+    std::cout << "Do you want to:" << std::endl;
+    std::cout << "1. Buy food" << std::endl;
+    std::cout << "2. Sell items" << std::endl;
+    std::cout << "3. Return to main menu" << std::endl;
+
+    int choice;
+    std::cin >> choice;
+
+    switch (choice) {
+        case 1:
+            if (player.gold >= 15 && player.inventoryCount < 10) {
+                player.inventory[player.inventoryCount++] = "Food";
+                player.gold -= 15;
+                std::cout << "You bought food! Added to inventory." << std::endl;
+            } else {
+                std::cout << "Not enough gold or inventory space." << std::endl;
+            }
+            break;
+        case 2:
+            if (player.inventoryCount > 0) {
+                player.inventoryCount--;
+                player.gold += 10;
+                std::cout << "You sold an item. +10 gold" << std::endl;
+            } else {
+                std::cout << "You have nothing to sell!" << std::endl;
+            }
+            break;
+        case 3:
+            return;
+        default:
+            std::cout << "Invalid choice." << std::endl;
+    }
+}
+
+void displayInventory(Player& player) {
+    std::cout << "\nYour current inventory:" << std::endl;
+    if (player.inventoryCount == 0) {
+        std::cout << "Your inventory is empty." << std::endl;
+    } else {
+        for (int i = 0; i < player.inventoryCount; ++i) {
+            if (!player.inventory[i].empty()) {
+                std::cout << "- " << player.inventory[i] << std::endl;
+            }
+        }
+    }
+    std::cout << "Gold: " << player.gold << std::endl;
+}
